@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Thong tin san pham</h1>
+<h2>Add san pham</h2>
+<form action="/sanPham/add" method="post" th:object="${sanPham}">
+    <p>Ten: <input type="text" th:field="*{ten}"></p>
+    <p>Gia: <input type="number" th:field="*{gia}"></p>
+    <p>
+        Con bao hanh:
+        <input type="radio" th:field="*{conBaoHanh}" value="true"> Con
+        <input type="radio" th:field="*{conBaoHanh}" value="false"> Khong
+    </p>
+    <p>
+        Danh muc:
+        <select th:field="*{danhMuc}">
+            <option th:each="dm : ${listDanhMuc}" th:value="${dm.id}" th:label="${dm.ten}"></option>
+        </select>
+    </p>
+    <button>Submit</button>
+</form>
+<table border="1">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Ten</th>
+            <th>Gia</th>
+            <th>Con bao hanh</th>
+            <th>Danh muc</th>
+            <th>Hanh dong</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="sp : ${listSanPham}" th:object="${sp}">
+            <td th:text="*{id}"></td>
+            <td th:text="*{ten}"></td>
+            <td th:text="*{gia}"></td>
+            <td th:text="*{conBaoHanh == true ? 'Con' : 'Khong'}"></td>
+            <td th:text="*{danhMuc.ten}"></td>
+            <td>
+                <button><a th:href="@{|/sanPham/viewUpdate/*{id}|}">ViewUpdate</a></button>
+                <button><a th:href="@{|/sanPham/delete?id=*{id}|}">Delete</a></button>
+            </td>
+        </tr>
+    </tbody>
+</table>
+<button><a th:href="@{|/sanPham/display?pageDisplay=0|}">First</a></button>
+<button><a th:href="@{|/sanPham/display?pageDisplay=${pageDisplay.isFirst() ? 0 : pageDisplay.getNumber() - 1}|}">Prew</a></button>
+<button><a th:href="@{|/sanPham/display?pageDisplay=${pageDisplay.isLast() ? pageDisplay.getTotalPages() - 1 : pageDisplay.getNumber() +1}|}">Next</a></button>
+<button><a th:href="@{|/sanPham/display?pageDisplay=${pageDisplay.getTotalPages() -1}|}">Last</a></button>
+
+</body>
+</html>
